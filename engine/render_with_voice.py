@@ -43,7 +43,7 @@ sys.path.insert(0, HERE)
 import render_anim as R          # noqa: E402
 import voice_engine as VE        # noqa: E402
 
-CREDIT_FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Medium.ttc"
+CREDIT_FONT = "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"
 
 
 def _credit_filter(dur):
