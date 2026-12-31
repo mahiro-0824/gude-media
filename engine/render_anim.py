@@ -959,7 +959,7 @@ def main():
         look["vars"]["--bg"], look["vars"]["--accent"], look["vars"]["--accent2"]))
     print("  cam=%s" % "/".join(s["cam"] for s in look["shots"]))
 
-    fd = os.path.join(HERE, "_frames")
+    fd = os.path.join(HERE, "_frames_%d" % os.getpid())
     shutil.rmtree(fd, ignore_errors=True)
     print("rendering frames...")
     n = render_frames(beats, dur, look, fd)
@@ -969,7 +969,7 @@ def main():
     cmd = ["ffmpeg", "-y", "-loglevel", "error",
            "-framerate", str(FPS), "-i", os.path.join(fd, "f%05d.png")]
     if "--no-bgm" not in flags:
-        wav = os.path.join(HERE, "_bgm.wav")
+        wav = os.path.join(HERE, "_bgm_%d.wav" % os.getpid())
         track = render_bgm(dur, mood, seed, beats_t=[b["t"] for b in beats])
         write_wav(wav, track)
         cmd += ["-i", wav]
